@@ -1,57 +1,169 @@
-filmes {
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141414;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CABEÇALHO */
+.cabeçalho {
+    background-color: #080808;
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 50px;
+    border-bottom: 3px solid #e50914;
+}
+
+.cabeçalho-título {
+    color: #e50914;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.imagem-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* ÁREA DOS FILMES */
+main {
+    padding: 40px 30px;
+}
+
+.filmes {
+    display: flex;
     justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    align-items: stretch;
     gap: 30px;
-    padding: 30px;
+    flex-wrap: wrap;
 }
 
 /* CARDS DOS FILMES */
 .filme-1,
 .filme-2,
 .filme-3 {
-    background-color: #222;
-    width: 280px;
-    padding: 15px;
+    background-color: #222222;
+    width: 300px;
+    padding: 20px;
     border-radius: 12px;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* IMAGENS */
-.filme-1 img,
-.filme-2 img,
-.filme-3 img {
+/* EFEITO AO PASSAR O MOUSE */
+.filme-1:hover,
+.filme-2:hover,
+.filme-3:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
+}
+
+/* TÍTULOS DOS FILMES */
+.título-filme-1,
+.título-filme-2,
+.título-filme-3 {
+    color: #e50914;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* IMAGENS DOS FILMES */
+.imagem-filme-1,
+.imagem-filme-2,
+.imagem-filme-3 {
     width: 100%;
     height: 350px;
     object-fit: cover;
     border-radius: 8px;
-}
-
-/* TÍTULOS */
-.titulo-filme-1,
-.titulo-filme-2,
-.titulo-filme-3 {
-    color: #e50914;
     margin-bottom: 15px;
 }
 
-/* RESUMOS */
+/* RESUMOS DOS FILMES */
 .resumo-filme-1,
 .resumo-filme-2,
 .resumo-filme-3 {
-    color: white;
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.6;
     text-align: justify;
-    line-height: 1.5;
-    margin-top: 15px;
 }
 
-/* CELULARES */
-@media (max-width: 600px) {
+/* RODAPÉ */
+.rodapé {
+    background-color: #080808;
+    border-top: 3px solid #e50914;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.rodapé p {
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* LOGOS DAS PLATAFORMAS */
+.logo-netflix,
+.logo-hbomax,
+.logo-primevideo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.logo-netflix:hover,
+.logo-hbomax:hover,
+.logo-primevideo:hover {
+    transform: scale(1.2);
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 768px) {
+    .cabeçalho {
+        padding: 15px 20px;
+    }
+
+    .cabeçalho-título {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
     .filmes {
         flex-direction: column;
         align-items: center;
     }
+
+    .filme-1,
+    .filme-2,
+    .filme-3 {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .rodapé {
+        gap: 20px;
+    }
 }
+
 
