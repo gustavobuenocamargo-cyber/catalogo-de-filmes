@@ -1,51 +1,11 @@
-
-/* CONFIGURAÇÕES GERAIS */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: #141414;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-/* CABEÇALHO */
-.cabeçalho {
-    background-color: #080808;
+filmes {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 50px;
-    border-bottom: 3px solid #e50914;
-}
-
-.cabeçalho-titulo {
-    color: #e50914;
-    font-size: 35px;
-    font-weight: bold;
-}
-
-.imagem-logo {
-    width: 70px;
-    height: 70px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-/* ÁREA PRINCIPAL */
-main {
-    padding: 40px 30px;
-}
-
-.filmes {
-    display: flex;
+    flex-direction: row;
     justify-content: center;
-    align-items: stretch;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: 30px;
+    padding: 30px;
 }
 
 /* CARDS DOS FILMES */
@@ -53,40 +13,27 @@ main {
 .filme-2,
 .filme-3 {
     background-color: #222;
-    width: 300px;
-    padding: 20px;
+    width: 280px;
+    padding: 15px;
     border-radius: 12px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
-.filme-1:hover,
-.filme-2:hover,
-.filme-3:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
-}
-
-/* TÍTULOS DOS FILMES */
-.titulo-filme-1,
-.titulo-filme-2,
-.titulo-filme-3 {
-    color: #e50914;
-    font-size: 24px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-/* IMAGENS DOS FILMES */
+/* IMAGENS */
 .filme-1 img,
 .filme-2 img,
 .filme-3 img {
     width: 100%;
-    height: 400px;
+    height: 350px;
     object-fit: cover;
     border-radius: 8px;
+}
+
+/* TÍTULOS */
+.titulo-filme-1,
+.titulo-filme-2,
+.titulo-filme-3 {
+    color: #e50914;
     margin-bottom: 15px;
 }
 
@@ -94,75 +41,17 @@ main {
 .resumo-filme-1,
 .resumo-filme-2,
 .resumo-filme-3 {
-    color: #ddd;
-    font-size: 14px;
-    line-height: 1.6;
+    color: white;
     text-align: justify;
+    line-height: 1.5;
+    margin-top: 15px;
 }
 
-/* RODAPÉ */
-.rodape {
-    background-color: #080808;
-    border-top: 3px solid #e50914;
-    padding: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-.rodape p {
-    width: 100%;
-    text-align: center;
-    color: #aaa;
-    font-size: 14px;
-}
-
-.rodape img {
-    width: 100px;
-    height: 45px;
-    object-fit: contain;
-    transition: transform 0.3s;
-}
-
-.rodape img:hover {
-    transform: scale(1.15);
-}
-
-/* RESPONSIVIDADE PARA CELULARES */
+/* CELULARES */
 @media (max-width: 600px) {
-
-    .cabeçalho {
-        padding: 15px 20px;
-    }
-
-    .cabeçalho-titulo {
-        font-size: 26px;
-    }
-
-    .imagem-logo {
-        width: 55px;
-        height: 55px;
-    }
-
-    main {
-        padding: 25px 15px;
-    }
-
     .filmes {
         flex-direction: column;
         align-items: center;
     }
-
-    .filme-1,
-    .filme-2,
-    .filme-3 {
-        width: 100%;
-        max-width: 350px;
-    }
-
-    .rodape {
-        gap: 20px;
-    }
 }
+
